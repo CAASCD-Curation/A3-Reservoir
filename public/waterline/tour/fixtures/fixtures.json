@@ -1,0 +1,80 @@
+[
+  {
+    "code": "A1",
+    "root": "A2_00_EMPTY",
+    "assemblyEndSeconds": 7.4,
+    "durationSeconds": 13.9
+  },
+  {
+    "code": "A2",
+    "root": "A1_00_EMPTY",
+    "assemblyEndSeconds": 3.6,
+    "durationSeconds": 10.1
+  },
+  {
+    "code": "A3",
+    "root": "A3_00_EMPTY",
+    "assemblyEndSeconds": 4.3,
+    "durationSeconds": 10.8
+  },
+  {
+    "code": "B1",
+    "root": "B1_30_ACCUMULATION",
+    "assemblyEndSeconds": 7.6,
+    "durationSeconds": 14.1
+  },
+  {
+    "code": "B2",
+    "root": "组件#11",
+    "assemblyEndSeconds": 4.3,
+    "durationSeconds": 10.8
+  },
+  {
+    "code": "B3",
+    "root": "B2_30_ACCUMULATION",
+    "assemblyEndSeconds": 6.8,
+    "durationSeconds": 13.3
+  },
+  {
+    "code": "D1",
+    "root": "D1_80_PRESSURE",
+    "assemblyEndSeconds": 6.8,
+    "durationSeconds": 13.3
+  },
+  {
+    "code": "D2",
+    "root": "D2_80_PRESSURE",
+    "assemblyEndSeconds": 6.8,
+    "durationSeconds": 13.3
+  },
+  {
+    "code": "E1",
+    "root": "E1_100_THRESHOLD",
+    "assemblyEndSeconds": 13.1,
+    "durationSeconds": 19.6
+  },
+  {
+    "code": "E2",
+    "root": "E2_100_THRESHOLD",
+    "assemblyEndSeconds": 5.7,
+    "durationSeconds": 12.2
+  },
+  {
+    "code": "F1",
+    "root": "F1_101_STANDARD_TIMBER_11x144_NO_PLINTH",
+    "assemblyEndSeconds": 7.8,
+    "durationSeconds": 14.3
+  },
+  {
+    "code": "C",
+    "root": "V09_C50_CORRECT_GALLERY_EDGE_STAIR_WALL",
+    "assemblyEndSeconds": 4.3,
+    "durationSeconds": 10.8
+  },
+  {
+    "code": "G",
+    "root": "G1_AFTER_WATER",
+    "assemblyEndSeconds": 7.8,
+    "durationSeconds": 14.3
+  }
+]

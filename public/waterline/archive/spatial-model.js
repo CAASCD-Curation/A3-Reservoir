@@ -1,0 +1,11 @@
+import {chapters,clamp} from '../chapters.js';
+export const levels=[0,30,50,80,100,101];
+export const types=['REAL SYSTEM','TRANSLATION','METAPHOR'];
+export const anchors=[0,.13,.26,.39,.52,.65,.79];
+const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
+export function sectionState(progress){const p=clamp(progress);if(p>=.79){const drain=smooth((p-.79)/.19);return {stage:'after',level:101*(1-drain),trace:drain,progress:p};}let i=0;while(i<5&&p>=anchors[i+1])i++;const next=Math.min(i+1,5),start=anchors[i]+.075,end=anchors[next];const level=i===4?100:levels[i]+(levels[next]-levels[i])*smooth((p-start)/Math.max(.001,end-start));return {stage:String(levels[i]),level,trace:0,progress:p};}
+export function spatialRecords(rows){const groups=new Map();const result=rows.map(record=>{const chapter=chapters.find(c=>c.id===record.stage);if(!chapter)throw Error('Unknown chapter '+record.id);const x=(record.mechanism||'').split('｜')[0],y=(record.nature||'').split('｜')[0];const xi=chapter.mechanisms.indexOf(x),yi=types.indexOf(y);if(xi<0||yi<0)throw Error('Unknown coordinate '+record.id);const temporal=record.stage==='after';const key=record.stage+'/'+x+'/'+y;const r={record,coord:{z:temporal?null:Number(record.stage),x,y,xi,yi,temporal},chapter,key};if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);return r;});
+ for(const group of groups.values()){group.sort((a,b)=>a.record.id.localeCompare(b.record.id,undefined,{numeric:true}));const cols=Math.min(3,Math.ceil(Math.sqrt(group.length))),rows=Math.ceil(group.length/cols);group.forEach((r,i)=>{const width=800/r.chapter.mechanisms.length;const x=-400+width*(r.coord.xi+.5)+(i%cols-(cols-1)/2)*Math.min(64,width/(cols+1));const y=-205+r.coord.yi*205+(Math.floor(i/cols)-(rows-1)/2)*80;
+ // Temporal cases attach to semantic residue bands; these are display anchors, never a factual Z value.
+ const traceAnchor={TRACE:100,RESIDUE:30,REUSE:0}[r.coord.x]??0;r.position={x,y,z:r.coord.temporal?traceAnchor:r.coord.z};r.traceAnchor=r.coord.temporal?traceAnchor:null;});}return result;}
+export function coordinateLabel(item){return [item.chapter.zh,item.record.mechanism.split("｜").at(-1),item.record.nature.split("｜").at(-1)].join(" · ")}

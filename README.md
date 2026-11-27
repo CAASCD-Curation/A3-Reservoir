@@ -20,3 +20,7 @@
 开发使用 pnpm install、pnpm dev；pnpm build 更新 dist。
 
 data-audit/image-mapping.csv 是逐图对应关系，report.json 列明来源、数量与缺图条目。validation-v4.json 记录本轮运行验证。
+
+## 水位线 WATERLINE · 在线展览
+
+[进入展览](https://waterline-a3reservoir.youngblimp1.chatgpt.site/)。完整网页、158 份档案、展厅模型和媒体文件收录于 `public/waterline/`。启动本项目后可从 `/waterline/` 进入展览。
