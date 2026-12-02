@@ -1,26 +1,77 @@
-# RESERVOIR / 蓄水池 — 内容更新 04
+# 水位线 WATERLINE
 
-数据来源：桌面《蓄水池梳理.xlsx》与「蓄水池」图片文件夹。
-按一级分类的 1–6 标记和第三列序号匹配图片 a-b，显示编号 R-A-n 至 R-F-n。不依赖固定行区间。
+以蓄水池为起点的交互式线上展览。观众可以跟随水位变化，检索 158 份案例档案，并以第一视角走进展厅。
 
-本次 90 条表格案例、85 张图片；85 张均匹配文字。未提供图片的 R-B-4、R-B-6、R-B-8、R-B-13、R-B-14 不展示。
+**[进入线上展览](https://waterline-a3reservoir.youngblimp1.chatgpt.site/)** · [查看完整网站源码](public/waterline/)
 
-六类当前数量：A 功能原型 14、B 空间原型 15、C 机制原型 13、D 空间变型 15、E 介质变型 13、F 观念变型 15。B 类名称遵循新表。
+## 项目简介
 
-保留蓝白风格、GRID 密度、FLOW 双语关键词频次与关联卡片、LAYER 时间蓄水池、MAP 坐标、DEPTH 球面和 DREDGE。三维动作仍仅作用于 A、B 两类。关键词频次与关系随新数据重算；新增英文关键词是界面译文，中文标签保留原表。
+当池中的水越来越多，剩下的空间也越来越少。《水位线》把这种关系转化为一条观展路线，从空池、蓄积、平衡、承压、临界、越界，一直走到退水之后。项目面向课程评审和公众观众，已完成并发布网站，支持桌面、手机和平板浏览。
 
-原表主次动作原样规范空格后保留；界面三维控制仍使用已有动作。MAP 沿用既有定位规则，25 条可定位、60 条待定位。日期有明确起始年时排序；不明或格式异常的年代放入未标注区，原文保留。
+## 功能与使用
 
-双击「启动网站.command」打开本地网站，保持服务终端运行。已构建的 dist 不需要网络或依赖安装。
+| 入口 | 可以做什么 |
+| --- | --- |
+| 首页 | 滚动页面，观察水位与剩余容量的变化。 |
+| 空间坐标 | 拖动旋转模型，按水位查看案例。点击图片，可读到对应档案。 |
+| 展品图录 | 按关键词、动作机制、案例性质或领域查找资料，在网格、关键词流、机制分层和坐标关系之间切换。 |
+| 策展手记 | 阅读策展提问，了解蓄水池与展览空间之间的关系。 |
+| 走进展厅 | 沿蓝线自由行走或开启自动游览。桌面用 WASD 移动、拖动环顾，触屏使用圆形摇杆。点击展品读档案，点击展具看结构演示。 |
+| 展览周边 | 浏览门票、证件、卡套等设计，点开图片查看细节。 |
 
-## 后续更新
+## 项目结构
 
-运行 scripts/import_archive.py，提供 --excel 表格路径、--images 图片目录。导入需要 openpyxl、Pillow，只读取源文件。表头验证后按分类标记分区，重复编号会报错。新增关键词需在 src/data/keywordTranslations.json 中补充英文。
+```text
+A3-Reservoir/
+├── public/waterline/       # 已发布的完整展览，可独立运行
+│   ├── index.html          # 水位叙事首页
+│   ├── database.json       # 展览案例数据
+│   ├── archive/            # 空间坐标与图录
+│   ├── tour/               # 展厅模型、展具演示与交互
+│   ├── about/、objects/     # 策展手记、展览周边
+│   └── media/、thumbs/      # 案例图片与缩略图
+├── src/                    # 早期 Vue 档案原型
+├── scripts/                # 原型的数据导入与本地服务工具
+├── data-audit/             # 早期数据与图片匹配记录
+└── README.md
+```
 
-开发使用 pnpm install、pnpm dev；pnpm build 更新 dist。
+## 环境要求与本地运行
 
-data-audit/image-mapping.csv 是逐图对应关系，report.json 列明来源、数量与缺图条目。validation-v4.json 记录本轮运行验证。
+完整展览使用静态网页。准备 Git、Python 3 和支持 WebGL 的现代浏览器即可，无需安装项目依赖、配置环境变量或申请密钥。
 
-## 水位线 WATERLINE · 在线展览
+```bash
+git clone https://github.com/CAASCD-Curation/A3-Reservoir.git
+cd A3-Reservoir/public/waterline
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-[进入展览](https://waterline-a3reservoir.youngblimp1.chatgpt.site/)。完整网页、158 份档案、展厅模型和媒体文件收录于 `public/waterline/`。启动本项目后可从 `/waterline/` 进入展览。
+打开 [本地展览首页](http://127.0.0.1:8000/)。Windows 若使用 Python 启动器，可将命令中的 `python` 换成 `py`。按 Ctrl+C 停止服务。
+
+仓库根目录另有早期 Vue 原型，使用 Node.js 和 package.json 中指定的 pnpm，依次运行 `pnpm install` 和 `pnpm dev` 即可查看。
+
+## 测试
+
+启动本地服务后，在另一个终端运行以下命令，检查案例数据是否可读取、是否包含 158 份档案。
+
+```bash
+python -c "import json, urllib.request; rows=json.load(urllib.request.urlopen('http://127.0.0.1:8000/database.json')); assert len(rows)==158; print(len(rows))"
+```
+
+交互可按以下顺序复核：从首页滚动进入空间坐标，旋转模型并点开案例，进入图录切换筛选条件，再进入展厅行走并切换彩色模型与黑白线稿。
+
+## 贡献成员
+
+| 成员 | 主要贡献 |
+| --- | --- |
+| 王辰珏 | 视觉设计 |
+| 池艳燃 | 空间设计 |
+| 郭艳 | 网站设计与开发 |
+
+## 已知问题与后续计划
+
+三维展厅首次打开需要加载模型与贴图，弱网下等待时间较长。后续可重点复测手机和平板的首次加载与触控体验。
+
+## 许可证
+
+本项目用于课程展示。案例图像及第三方素材的权利归各自权利人所有。
